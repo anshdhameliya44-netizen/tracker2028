@@ -1,0 +1,2734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JEE 2028 // Mission IIT — Daily Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-ivory: #FAF7F2;
+      --bg-warm: #F3EEE4;
+      --surface: #FFFFFF;
+      --surface-muted: #F8F5EE;
+      --border: #E4DDD0;
+      --border-strong: #CFC5B4;
+
+      --ink: #141418;
+      --ink-secondary: #3F3F46;
+      --ink-muted: #686873;
+
+      --crimson: #C81E2A;
+      --crimson-dark: #9F121D;
+      --crimson-soft: #FEF2F2;
+      --crimson-border: #FECACA;
+
+      --amber: #D97706;
+      --amber-soft: #FFFBEB;
+
+      --emerald: #059669;
+      --emerald-soft: #ECFDF5;
+
+      /* Subject Colors */
+      --phy: #1D4ED8;
+      --phy-soft: #EFF6FF;
+      --phy-border: #BFDBFE;
+
+      --chem: #0D9488;
+      --chem-soft: #F0FDFA;
+      --chem-border: #99F6E4;
+
+      --math: #B45309;
+      --math-soft: #FFFBEB;
+      --math-border: #FDE68A;
+
+      --mock: #4F46E5;
+      --mock-soft: #EEF2FF;
+      --mock-border: #C7D2FE;
+
+      --shadow-sm: 0 1px 3px rgba(20, 20, 24, 0.05), 0 1px 2px rgba(20, 20, 24, 0.04);
+      --shadow-md: 0 8px 24px -4px rgba(20, 20, 24, 0.07), 0 2px 6px rgba(20, 20, 24, 0.04);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-ivory);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .font-serif {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Sticky Top Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 242, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 12px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--crimson);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: -0.02em;
+      box-shadow: 0 4px 12px rgba(200, 30, 42, 0.25);
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--crimson);
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--crimson);
+      animation: pulse 1.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--ink-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 7px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--ink);
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .nav-link.active {
+      background: var(--surface);
+      color: var(--crimson);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-warm);
+      border-color: var(--ink-muted);
+    }
+
+    .btn-crimson {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+
+    .btn-crimson:hover {
+      background: var(--crimson-dark);
+      border-color: var(--crimson-dark);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 28px 80px;
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    section {
+      scroll-margin-top: 84px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .sec-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--crimson);
+      margin-bottom: 4px;
+    }
+
+    .sec-title {
+      font-family: 'Fraunces', serif;
+      font-size: 28px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .sec-desc {
+      font-size: 14px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Card */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* 1. COUNTDOWN HERO BANNER */
+    .countdown-banner {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FFFBF5 65%, #FEF2F2 100%);
+      border: 1.5px solid var(--border-strong);
+      border-top: 4px solid var(--crimson);
+      border-radius: var(--radius-lg);
+      padding: 24px 28px;
+      box-shadow: var(--shadow-md);
+      display: grid;
+      grid-template-columns: 1.15fr 1.6fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .countdown-left h1 {
+      font-family: 'Fraunces', serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin: 8px 0 10px;
+    }
+
+    .countdown-left p {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 480px;
+    }
+
+    .exam-toggle {
+      display: inline-flex;
+      background: var(--bg-warm);
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+
+    .exam-toggle button {
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--ink-secondary);
+      transition: all 0.15s ease;
+    }
+
+    .exam-toggle button.active {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .countdown-right {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .time-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .time-box.urgent {
+      border-color: var(--crimson-border);
+      background: var(--crimson-soft);
+    }
+
+    .time-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      letter-spacing: -0.03em;
+    }
+
+    .time-box.urgent .time-val {
+      color: var(--crimson);
+    }
+
+    .time-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-top: 6px;
+    }
+
+    .timer-meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+    }
+
+    .meta-stat {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    .meta-stat strong {
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--ink);
+      font-size: 14px;
+    }
+
+    .meta-stat strong.crimson {
+      color: var(--crimson);
+    }
+
+    .goal-input-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      font-weight: 600;
+    }
+
+    .goal-input-wrap select {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    /* 2. TODAY'S TASKS & REMINDER BOX (VISIBLE IMMEDIATELY ON OPEN) */
+    .today-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-title-wrap h2 {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .panel-sub {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .panel-body {
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg-warm);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* Forms */
+    .inline-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .input, .select {
+      font-family: inherit;
+      font-size: 13px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input:focus, .select:focus {
+      border-color: var(--ink);
+    }
+
+    .grow { flex: 1; min-width: 180px; }
+
+    /* Task List Items */
+    .task-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      transition: all 0.15s ease;
+    }
+
+    .task-item:hover {
+      border-color: var(--border-strong);
+      background: var(--surface-muted);
+    }
+
+    .task-item.done {
+      opacity: 0.65;
+      background: var(--bg-warm);
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .task-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-check {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--crimson);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .task-text {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: break-word;
+    }
+
+    .task-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .subj-Physics { color: var(--phy); background: var(--phy-soft); border: 1px solid var(--phy-border); }
+    .subj-Chemistry { color: var(--chem); background: var(--chem-soft); border: 1px solid var(--chem-border); }
+    .subj-Mathematics { color: var(--math); background: var(--math-soft); border: 1px solid var(--math-border); }
+    .subj-Mock { color: var(--mock); background: var(--mock-soft); border: 1px solid var(--mock-border); }
+
+    .prio-Urgent { color: var(--crimson); background: var(--crimson-soft); border: 1px solid var(--crimson-border); }
+    .prio-High { color: #B45309; background: #FFFBEB; border: 1px solid #FDE68A; }
+    .prio-Normal { color: #3F3F46; background: #F4F4F5; border: 1px solid #E4E4E7; }
+
+    .duration-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      background: var(--bg-warm);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .icon-del {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 4px 7px;
+      border-radius: 6px;
+      font-size: 14px;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+
+    .icon-del:hover {
+      background: var(--crimson-soft);
+      color: var(--crimson);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      border: 1.5px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      color: var(--ink-muted);
+      font-size: 13px;
+    }
+
+    /* 3. INTERACTIVE DAILY STUDY CALENDAR */
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .cal-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .cal-month-title {
+      font-family: 'Fraunces', serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .cal-weekdays div {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      padding: 4px 0;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      min-height: 82px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px;
+      background: var(--surface);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.14s ease;
+      text-align: left;
+    }
+
+    .cal-cell:hover {
+      border-color: var(--ink-secondary);
+      transform: translateY(-1px);
+    }
+
+    .cal-cell.empty {
+      background: var(--surface-muted);
+      border-color: transparent;
+      cursor: default;
+    }
+
+    .cal-cell.empty:hover {
+      transform: none;
+    }
+
+    .cal-cell.today {
+      border: 1.5px solid var(--crimson);
+      background: #FFF9F9;
+    }
+
+    .cal-cell.selected {
+      outline: 2.5px solid var(--ink);
+      outline-offset: -1px;
+      background: var(--bg-warm);
+    }
+
+    .cal-day-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .today-tag {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      background: var(--crimson);
+      color: #fff;
+      padding: 1px 5px;
+      border-radius: 4px;
+    }
+
+    .cal-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 3px;
+      margin-top: 4px;
+    }
+
+    .cal-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+    }
+
+    .cal-dot.Physics { background: var(--phy); }
+    .cal-dot.Chemistry { background: var(--chem); }
+    .cal-dot.Mathematics { background: var(--math); }
+    .cal-dot.Mock { background: var(--mock); }
+    .cal-dot.done { opacity: 0.35; }
+
+    .cal-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* 4. WAKE-UP REALITY CHECK, PARENTS & KILLER STATISTICS */
+    .reality-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .wake-card {
+      background: #141418;
+      color: #FAF7F2;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      border-left: 6px solid var(--crimson);
+      box-shadow: var(--shadow-md);
+    }
+
+    .wake-card .eyebrow {
+      color: #FCA5A5;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .wake-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 25px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: #FFFFFF;
+    }
+
+    .wake-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: #D4D4D8;
+      margin-bottom: 12px;
+    }
+
+    .wake-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .wake-bullets li {
+      font-size: 13.5px;
+      color: #F4F4F5;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-sm);
+    }
+
+    .wake-bullets li strong {
+      color: #FCA5A5;
+    }
+
+    .parents-card {
+      background: linear-gradient(145deg, #FFFFFF 0%, #FFFBEB 100%);
+      border: 1.5px solid #FDE68A;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .parents-card .eyebrow {
+      color: var(--math);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 8px;
+    }
+
+    .parents-card h3 {
+      font-family: 'Fraunces', serif;
+      font-size: 25px;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: var(--ink);
+    }
+
+    .parents-card p {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      margin-bottom: 12px;
+    }
+
+    .pledge-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-left: 4px solid var(--math);
+      border-radius: var(--radius-sm);
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* Funnel & Stats */
+    .stats-shell {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .funnel-card {
+      padding: 24px;
+    }
+
+    .funnel-stage {
+      margin-bottom: 14px;
+    }
+
+    .funnel-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .funnel-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13.5px;
+    }
+
+    .funnel-bar-bg {
+      height: 30px;
+      background: var(--bg-warm);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .funnel-bar-fill {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      padding-left: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+
+    .killer-kpis {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .kpi-card.crimson-kpi {
+      background: var(--crimson-soft);
+      border-color: var(--crimson-border);
+    }
+
+    .kpi-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--crimson);
+      line-height: 1.1;
+    }
+
+    .kpi-title {
+      font-size: 13px;
+      font-weight: 800;
+      margin-top: 6px;
+      color: var(--ink);
+    }
+
+    .kpi-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Comparison Table + Simulator */
+    .compare-sim-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .compare-table th, .compare-table td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    .compare-table th {
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      background: var(--surface-muted);
+    }
+
+    .compare-table td.iit-col {
+      font-weight: 700;
+      color: var(--emerald);
+      background: rgba(236, 253, 245, 0.45);
+    }
+
+    .compare-table td.t3-col {
+      color: var(--crimson-dark);
+      background: rgba(254, 242, 242, 0.35);
+    }
+
+    .sim-box {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sim-row label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .sim-row input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+      cursor: pointer;
+    }
+
+    .sim-result {
+      background: var(--crimson-soft);
+      border: 1px solid var(--crimson-border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* 5. COMPLETE JEE CHAPTER TRACKER */
+    .subject-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .subj-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .subj-stat-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .subj-stat-name {
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .subj-stat-pct {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .subj-stat-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 8px;
+    }
+
+    /* Chemistry NCERT Priority Callout */
+    .ncert-callout {
+      background: linear-gradient(135deg, #F0FDFA 0%, #ECFDF5 60%, #FFFBEB 100%);
+      border: 1.5px solid #5EEAD4;
+      border-left: 6px solid var(--chem);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ncert-callout h4 {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0F766E;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .ncert-callout p {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    .ncert-stat-pill {
+      flex-shrink: 0;
+      background: var(--surface);
+      border: 1px solid var(--chem-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .ncert-stat-pill .val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--chem);
+    }
+
+    .ncert-stat-pill .lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .pill-btn {
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface-muted);
+      color: var(--ink-secondary);
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .pill-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .pill-btn.active.phy { background: var(--phy); border-color: var(--phy); }
+    .pill-btn.active.chem { background: var(--chem); border-color: var(--chem); }
+    .pill-btn.active.math { background: var(--math); border-color: var(--math); }
+
+    /* Tracker Table */
+    .tracker-table-wrap {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tracker-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1020px;
+    }
+
+    .tracker-table thead th {
+      position: sticky;
+      top: 0;
+      background: var(--surface-muted);
+      border-bottom: 2px solid var(--border-strong);
+      padding: 12px 10px;
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ink-secondary);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .tracker-table thead th:first-child {
+      text-align: left;
+      padding-left: 18px;
+      min-width: 280px;
+    }
+
+    .tracker-table thead th.ncert-col-head {
+      background: #F0FDFA;
+      color: #0F766E;
+      border-left: 1px solid #99F6E4;
+      border-right: 1px solid #99F6E4;
+    }
+
+    .tracker-table tbody tr {
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .tracker-table tbody tr:hover {
+      background: #FCFBF8;
+    }
+
+    .tracker-table tbody tr.row-mastered {
+      background: rgba(236, 253, 245, 0.35);
+    }
+
+    .tracker-table td {
+      padding: 10px;
+      text-align: center;
+      vertical-align: middle;
+    }
+
+    .tracker-table td:first-child {
+      text-align: left;
+      padding-left: 18px;
+    }
+
+    .chap-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .chap-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 3px;
+      flex-wrap: wrap;
+    }
+
+    .chap-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 5px;
+      background: var(--bg-warm);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border);
+    }
+
+    .cb-wrap {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+      border-radius: 6px;
+    }
+
+    .syl-cb {
+      width: 18px;
+      height: 18px;
+      cursor: pointer;
+      accent-color: var(--ink);
+    }
+
+    /* Highlighted NCERT cell for Chemistry */
+    td.chem-ncert-cell {
+      background: #F0FDFA;
+      border-left: 1.5px solid #5EEAD4;
+      border-right: 1.5px solid #5EEAD4;
+      position: relative;
+    }
+
+    td.chem-ncert-cell .syl-cb {
+      accent-color: var(--chem);
+      outline: 2px solid #99F6E4;
+      outline-offset: 2px;
+      border-radius: 3px;
+    }
+
+    .ncert-star {
+      display: block;
+      font-size: 9px;
+      font-weight: 800;
+      color: #0F766E;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+    }
+
+    .chap-prog-cell {
+      min-width: 96px;
+      padding-right: 16px !important;
+    }
+
+    .chap-prog-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    /* Responsive adjustments for smaller laptop screens */
+    @media (max-width: 1120px) {
+      .countdown-banner,
+      .today-grid,
+      .calendar-layout,
+      .reality-grid,
+      .stats-shell,
+      .compare-sim-grid {
+        grid-template-columns: 1fr;
+      }
+      .subject-summary-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- STICKY TOP NAVBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">IIT</div>
+        <div>
+          <div class="brand-title">
+            JEE 2028 COMMAND CENTER
+            <span class="live-pill"><span class="live-dot"></span>Target 2028</span>
+          </div>
+          <div class="brand-sub">14.15L+ Applicants • ~17,740 IIT Seats • Zero Excuses</div>
+        </div>
+      </div>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#today-section" class="nav-link active">Today & Reminders</a>
+        <a href="#calendar-section" class="nav-link">Study Calendar</a>
+        <a href="#reality-section" class="nav-link">Reality & Stats</a>
+        <a href="#tracker-section" class="nav-link">Syllabus Tracker</a>
+      </nav>
+
+      <div class="topbar-actions">
+        <button class="btn btn-sm" id="btnExport" title="Download backup JSON">Export Backup</button>
+        <label class="btn btn-sm" style="cursor:pointer;" title="Restore from backup JSON">
+          Import
+          <input type="file" id="inputImport" accept=".json" hidden />
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. LIVE JEE 2028 COUNTDOWN TIMER -->
+    <section id="countdown-section">
+      <div class="countdown-banner">
+        <div class="countdown-left">
+          <div class="exam-toggle" role="tablist" aria-label="Target Exam Toggle">
+            <button id="toggleMain" class="active" type="button">JEE Main Session 1 (Jan 2028)</button>
+            <button id="toggleAdv" type="button">JEE Advanced (May 2028)</button>
+          </div>
+          <h1 id="countdownHeadline">Every Second Unstudied Is Rank Given Away.</h1>
+          <p id="countdownSub">
+            Target: <strong id="targetDateLabel">22 January 2028 (09:00 AM IST)</strong>. Your competitors are solving PYQs right now. Lock in your daily study target and execute today's plan.
+          </p>
+        </div>
+
+        <div class="countdown-right">
+          <div class="timer-grid">
+            <div class="time-box urgent">
+              <div class="time-val" id="cdDays">---</div>
+              <div class="time-lbl">Days</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cdHours">--</div>
+              <div class="time-lbl">Hours</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cdMinutes">--</div>
+              <div class="time-lbl">Minutes</div>
+            </div>
+            <div class="time-box">
+              <div class="time-val" id="cdSeconds">--</div>
+              <div class="time-lbl">Seconds</div>
+            </div>
+          </div>
+
+          <div class="timer-meta-bar">
+            <div class="meta-stat">
+              <span>Weeks Left:</span>
+              <strong id="cdWeeks">--</strong>
+            </div>
+            <div class="meta-stat">
+              <span>Effective Study Hours Left:</span>
+              <strong class="crimson" id="cdStudyHours">---- hrs</strong>
+            </div>
+            <div class="goal-input-wrap">
+              <label for="dailyGoalSelect">Daily Study Rate:</label>
+              <select id="dailyGoalSelect">
+                <option value="6">6 hrs/day</option>
+                <option value="8">8 hrs/day</option>
+                <option value="10" selected>10 hrs/day</option>
+                <option value="12">12 hrs/day</option>
+                <option value="14">14 hrs/day</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. TODAY'S WRITTEN TASKS & REMINDER BOX (IMMEDIATELY VISIBLE ON OPEN) -->
+    <section id="today-section">
+      <div class="today-grid">
+        <!-- Left: Today's Written Tasks synced directly from Calendar -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>
+                Today's Written Tasks
+                <span class="badge prio-Urgent" id="todayDateBadge">Today</span>
+              </h2>
+              <div class="panel-sub" id="todaySummarySub">Synced live with today's date on your Study Calendar</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="font-mono" style="font-size:15px; font-weight:800;" id="todayCountLabel">0 / 0 Done</div>
+              <div class="font-mono" style="font-size:11.5px; color:var(--ink-muted);" id="todayHoursLabel">0.0h planned</div>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="prog-track">
+              <div class="prog-fill" id="todayProgressFill" style="width:0%; background: var(--crimson);"></div>
+            </div>
+
+            <form class="inline-form" id="todayTaskForm">
+              <input type="text" class="input grow" id="todayTaskInput" placeholder="Write a task you MUST finish today..." required />
+              <select class="select" id="todayTaskSubject">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Mock">Mock / Rev</option>
+              </select>
+              <select class="select" id="todayTaskDuration">
+                <option value="0.5">30m</option>
+                <option value="1">1 hr</option>
+                <option value="1.5">1.5 hr</option>
+                <option value="2" selected>2 hrs</option>
+                <option value="3">3 hrs</option>
+                <option value="4">4 hrs</option>
+              </select>
+              <button type="submit" class="btn btn-crimson">+ Add Today</button>
+            </form>
+
+            <div class="task-list" id="todayTaskList"></div>
+          </div>
+        </div>
+
+        <!-- Right: Priority Reminder Box -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2>Study Reminder Box</h2>
+              <div class="panel-sub">Pin critical backlogs, test deadlines & weak-topic alerts</div>
+            </div>
+            <span class="font-mono" style="font-size:12.5px; font-weight:700; color:var(--crimson);" id="reminderPendingBadge">0 Active</span>
+          </div>
+
+          <div class="panel-body">
+            <form class="inline-form" id="reminderForm">
+              <input type="text" class="input grow" id="reminderInput" placeholder="Add reminder (e.g., Revise Bonding NCERT exceptions)..." required />
+              <select class="select" id="reminderPriority">
+                <option value="Urgent">Urgent</option>
+                <option value="High">High</option>
+                <option value="Normal" selected>Normal</option>
+              </select>
+              <button type="submit" class="btn btn-crimson">+ Pin</button>
+            </form>
+
+            <div class="task-list" id="reminderList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. INTERACTIVE DAILY STUDY CALENDAR -->
+    <section id="calendar-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Daily Execution Planner</div>
+          <h2 class="sec-title">Interactive Study Calendar</h2>
+          <p class="sec-desc">Click any date to write, organize, and track subject-tagged daily study tasks. Today's tasks sync automatically above.</p>
+        </div>
+        <button class="btn btn-sm" id="btnJumpToday">Jump to Today</button>
+      </div>
+
+      <div class="calendar-layout">
+        <!-- Monthly Calendar -->
+        <div class="card" style="padding:20px;">
+          <div class="cal-controls" style="margin-bottom:16px;">
+            <button class="btn btn-sm" id="calPrevBtn">&larr; Prev</button>
+            <div class="cal-month-title" id="calMonthTitle">December 2026</div>
+            <button class="btn btn-sm" id="calNextBtn">Next &rarr;</button>
+          </div>
+
+          <div class="cal-weekdays">
+            <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+          </div>
+          <div class="cal-grid" id="calGrid"></div>
+
+          <div style="display:flex; gap:16px; flex-wrap:wrap; margin-top:14px; padding-top:12px; border-top:1px solid var(--border); font-size:12px; color:var(--ink-muted);">
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span class="cal-dot Physics"></span> Physics</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span class="cal-dot Chemistry"></span> Chemistry</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span class="cal-dot Mathematics"></span> Mathematics</span>
+            <span style="display:inline-flex; align-items:center; gap:5px;"><span class="cal-dot Mock"></span> Mock / Revision</span>
+          </div>
+        </div>
+
+        <!-- Selected Date Task Manager -->
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title-wrap">
+              <h2 id="selectedDateHeading">Selected Day</h2>
+              <div class="panel-sub" id="selectedDateMeta">0 tasks • 0 hrs targeted</div>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <form class="inline-form" id="calTaskForm">
+              <input type="text" class="input grow" id="calTaskInput" placeholder="Write study task for this date..." required />
+              <select class="select" id="calTaskSubject">
+                <option value="Physics">Physics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Mock">Mock / Rev</option>
+              </select>
+              <select class="select" id="calTaskDuration">
+                <option value="0.5">30m</option>
+                <option value="1">1 hr</option>
+                <option value="1.5">1.5 hr</option>
+                <option value="2" selected>2 hrs</option>
+                <option value="3">3 hrs</option>
+                <option value="4">4 hrs</option>
+              </select>
+              <button type="submit" class="btn btn-crimson">+ Add</button>
+            </form>
+
+            <div class="task-list" id="calDayTaskList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WAKE-UP REALITY CHECK, PARENTS & KILLER STATISTICS -->
+    <section id="reality-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">Unfiltered Truth • Read Before Scrolling Reels</div>
+          <h2 class="sec-title">Wake-Up Reality Check, Parents &amp; Killer JEE Statistics</h2>
+          <p class="sec-desc">Comfort now buys regret later. Sacrifice distraction for 14 months so you never beg for a ₹3.5 LPA job.</p>
+        </div>
+      </div>
+
+      <div class="reality-grid">
+        <!-- Reality Check Card -->
+        <div class="wake-card">
+          <div class="eyebrow">01 // Career Reality Check</div>
+          <h3>Miss an IIT Seat &amp; You Enter an Overcrowded Tier-3 Survival Trap.</h3>
+          <p>
+            Every year, India produces 15+ lakh engineering graduates—and the overwhelming majority from Tier-3 colleges fight over shrinking mass-recruiter roles offering ₹3.2–4.5 LPA, delayed joining letters, and AI-automated layoffs.
+          </p>
+          <p>
+            No reel, anime binge, gaming streak, or late-night chat will pay your bills or protect your dignity in 2032. Only your <strong>JEE 2028 rank</strong> buys you entry into an elite peer group, global recruiters, and career leverage.
+          </p>
+          <ul class="wake-bullets">
+            <li><strong>Zero Distraction Rule:</strong> Every mindless hour on your phone silently transfers your IIT seat to someone studying in silence right now.</li>
+            <li><strong>Compound Penalty:</strong> Backlogs do not vanish—they multiply until Class 12 collapses under unfinished Class 11 chapters.</li>
+            <li><strong>Decide Today:</strong> Pain of discipline today, or years of unemployment anxiety and underpaid regret after 2028.</li>
+          </ul>
+        </div>
+
+        <!-- Parents & Self-Respect Card -->
+        <div class="parents-card">
+          <div>
+            <div class="eyebrow">02 // For You &amp; For Your Parents</div>
+            <h3>Honor Their Quiet Sacrifices. Earn Your Own Self-Respect.</h3>
+            <p>
+              Your parents do not complain about coaching fees, test series bills, electricity, or the dreams they quietly postponed so you could sit at this desk with books and a PC. When relatives ask about your prep, they defend you with hope in their eyes.
+            </p>
+            <p>
+              Imagine walking out of the exam hall knowing you gave 100%—watching their eyes light up on Result Day when your IIT seat is confirmed. Financial freedom starts with the self-respect of keeping the promise you made to yourself today.
+            </p>
+          </div>
+          <div class="pledge-box">
+            "My parents did not sacrifice their comfort for me to fail because of laziness. Today, I protect my focus like my future depends on it—because it does."
+          </div>
+        </div>
+      </div>
+
+      <!-- Selection Funnel + Hard-Hitting KPIs -->
+      <div class="stats-shell">
+        <div class="card funnel-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+            <div>
+              <h3 style="font-size:17px; font-weight:800;">The Brutal JEE Selection Funnel</h3>
+              <p style="font-size:12.5px; color:var(--ink-muted);">From 14,15,000+ aspirants to top IIT circuital seats</p>
+            </div>
+            <span class="badge prio-Urgent">98.75% Rejection Rate</span>
+          </div>
+
+          <div class="funnel-stage">
+            <div class="funnel-top">
+              <span>1. JEE Main Total Applicants</span>
+              <span class="funnel-num">14,15,000+ (100%)</span>
+            </div>
+            <div class="funnel-bar-bg">
+              <div class="funnel-bar-fill" style="width:100%; background:#3F3F46;">14,15,000+ Aspirants</div>
+            </div>
+          </div>
+
+          <div class="funnel-stage">
+            <div class="funnel-top">
+              <span>2. Qualify for JEE Advanced (~Top 17.6%)</span>
+              <span class="funnel-num">~2,50,000 (17.6%)</span>
+            </div>
+            <div class="funnel-bar-bg">
+              <div class="funnel-bar-fill" style="width:36%; background:#B45309;">~2.5L Eligible</div>
+            </div>
+          </div>
+
+          <div class="funnel-stage">
+            <div class="funnel-top">
+              <span>3. All 23 IIT Seats Combined</span>
+              <span class="funnel-num" style="color:var(--crimson);">~17,740 Seats (1.25%)</span>
+            </div>
+            <div class="funnel-bar-bg">
+              <div class="funnel-bar-fill" style="width:10%; min-width:110px; background:var(--crimson);">1.25% Get IIT</div>
+            </div>
+          </div>
+
+          <div class="funnel-stage" style="margin-bottom:0;">
+            <div class="funnel-top">
+              <span>4. Top-7 IIT Circuital Branches (CSE / ECE / EE)</span>
+              <span class="funnel-num" style="color:var(--crimson-dark);">~5,000 Seats (~0.35% Odds)</span>
+            </div>
+            <div class="funnel-bar-bg">
+              <div class="funnel-bar-fill" style="width:4%; min-width:135px; background:#7F1D1D;">0.35% (1 in ~283)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="killer-kpis">
+          <div class="kpi-card crimson-kpi">
+            <div class="kpi-num">98.75%</div>
+            <div class="kpi-title">IIT Rejection Rate</div>
+            <div class="kpi-desc">987 out of every 1,000 JEE Main applicants will NOT sit in an IIT classroom.</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-num" style="color:var(--ink);">0.35%</div>
+            <div class="kpi-title">Top-7 IIT Circuital Odds</div>
+            <div class="kpi-desc">Only ~1 in 283 aspirants secures CSE/ECE/EE at old IITs (Bombay, Delhi, Madras, Kanpur, Kharagpur, Roorkee, Guwahati).</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-num">-1,500 to -4,000</div>
+            <div class="kpi-title">Rank Drop Per Careless Mark</div>
+            <div class="kpi-desc">1 silly mistake swings 5 marks (+4 to -1). In the dense JEE zone, even 1 mark costs 400–900 Adv ranks / thousands in Main.</div>
+          </div>
+
+          <div class="kpi-card">
+            <div class="kpi-num">20–30 Ranks</div>
+            <div class="kpi-title">Lost Per Wasted Hour</div>
+            <div class="kpi-desc">Wasting 2 hrs/day for 400 days = 800 lost hours (an entire subject mastery), dropping AIR by 15,000–25,000+ places.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Placement Comparison & Interactive Penalty Simulator -->
+      <div class="compare-sim-grid">
+        <div class="card" style="overflow:hidden;">
+          <div style="padding:16px 20px; border-bottom:1px solid var(--border); background:var(--surface-muted);">
+            <h3 style="font-size:16px; font-weight:800;">IIT vs Tier-3 College Placement Outcomes</h3>
+            <p style="font-size:12.5px; color:var(--ink-muted);">What your next 14 months decide for the next 10 years</p>
+          </div>
+          <table class="compare-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Top IITs</th>
+                <th>Average Tier-3 College</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Median Starting CTC</strong></td>
+                <td class="iit-col">₹18 – ₹28 LPA+</td>
+                <td class="t3-col">₹3.5 – ₹4.5 LPA (often delayed)</td>
+              </tr>
+              <tr>
+                <td><strong>Top Quant / Product Offers</strong></td>
+                <td class="iit-col">₹50 LPA – ₹1.5 Cr+</td>
+                <td class="t3-col">Virtually 0 on-campus</td>
+              </tr>
+              <tr>
+                <td><strong>Recruiter Pool</strong></td>
+                <td class="iit-col">FAANG, HFTs, Core Giants, Global AI</td>
+                <td class="t3-col">Crowded IT service / support roles</td>
+              </tr>
+              <tr>
+                <td><strong>Peer &amp; Alumni Network</strong></td>
+                <td class="iit-col">Founders, CXOs, Ivy/MIT admits</td>
+                <td class="t3-col">High unemployment / exam prep crowd</td>
+              </tr>
+              <tr>
+                <td><strong>5-Year Wealth &amp; Freedom</strong></td>
+                <td class="iit-col">Debt-free, parents proud &amp; secure</td>
+                <td class="t3-col">Years spent catching up off-campus</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="card sim-box">
+          <div>
+            <h3 style="font-size:16px; font-weight:800;">Rank-Leakage Reality Simulator</h3>
+            <p style="font-size:12.5px; color:var(--ink-muted);">See what daily wasted hours &amp; careless errors cost before JEE 2028</p>
+          </div>
+
+          <div class="sim-row">
+            <label>
+              <span>Hours Wasted Daily (Reels / Procrastination)</span>
+              <span class="font-mono" id="simWasteLabel" style="color:var(--crimson);">2.0 hrs/day</span>
+            </label>
+            <input type="range" id="simWasteRange" min="0" max="6" step="0.5" value="2" />
+          </div>
+
+          <div class="sim-row">
+            <label>
+              <span>Careless / Silly Mistakes per Exam</span>
+              <span class="font-mono" id="simMistakeLabel" style="color:var(--crimson);">4 questions</span>
+            </label>
+            <input type="range" id="simMistakeRange" min="0" max="10" step="1" value="4" />
+          </div>
+
+          <div class="sim-result">
+            <div>
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-muted);">Study Hours Burned by Jan 2028</div>
+              <div class="font-mono" style="font-size:22px; font-weight:800; color:var(--crimson);" id="simHoursLost">824 hrs</div>
+              <div style="font-size:11.5px; color:var(--ink-secondary);" id="simChaptersLost">≈ 34 full chapters unrevised</div>
+            </div>
+            <div>
+              <div style="font-size:11px; font-weight:700; text-transform:uppercase; color:var(--ink-muted);">Careless Marks Swing</div>
+              <div class="font-mono" style="font-size:22px; font-weight:800; color:var(--crimson);" id="simMarksLost">-20 marks</div>
+              <div style="font-size:11.5px; color:var(--ink-secondary);" id="simRankDrop">≈ 8,000 – 18,000+ Rank Drop</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. COMPLETE JEE CHAPTER TRACKER (PHYSICS, CHEMISTRY, MATHEMATICS) -->
+    <section id="tracker-section">
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">86 Chapters • 688 Granular Checkpoints</div>
+          <h2 class="sec-title">Complete JEE 2028 Syllabus Tracker (PCM)</h2>
+          <p class="sec-desc">Track every single chapter across 8 mandatory mastery stages: Class Example, Module, PYQ, Short Notes, Revision 01, Revision 02, Test &amp; NCERT.</p>
+        </div>
+      </div>
+
+      <!-- Subject Completion Bars -->
+      <div class="subject-summary-grid" id="subjectSummaryGrid"></div>
+
+      <!-- Dedicated Chemistry NCERT Priority Callout -->
+      <div class="ncert-callout" id="ncertCallout">
+        <div>
+          <h4>
+            <span>CHEMISTRY NCERT PRIORITY ALERT</span>
+            <span class="badge subj-Chemistry">Non-Negotiable for JEE Main &amp; Adv</span>
+          </h4>
+          <p>
+            <strong>NCERT is the #1 high-ROI weapon in Chemistry.</strong> Line-by-line mastery of Inorganic Chemistry (p-Block, d &amp; f-Block, Coordination, Periodicity), Organic named reactions/tables/Biomolecules, and Physical Chemistry NCERT in-text examples &amp; back exercises directly covers <strong>70–85% of JEE Main Chemistry</strong> and eliminates tricky assertion-reason traps in JEE Advanced. The <strong>NCERT checkbox</strong> is highlighted in teal across every Chemistry chapter below—never mark a Chemistry chapter "done" without it.
+          </p>
+        </div>
+        <div class="ncert-stat-pill">
+          <div class="val" id="chemNcertCount">0 / 30</div>
+          <div class="lbl">Chem NCERT Done</div>
+        </div>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="filter-bar">
+        <div class="pill-group" id="subjectFilterGroup">
+          <button class="pill-btn active" data-subj="All">All Subjects (86)</button>
+          <button class="pill-btn phy" data-subj="Physics">Physics (28)</button>
+          <button class="pill-btn chem" data-subj="Chemistry">Chemistry (30)</button>
+          <button class="pill-btn math" data-subj="Mathematics">Mathematics (28)</button>
+        </div>
+
+        <div class="pill-group" id="chemBranchGroup" style="display:none;">
+          <span style="font-size:11.5px; font-weight:800; color:var(--chem); text-transform:uppercase;">Chem Branch:</span>
+          <button class="pill-btn chem active" data-branch="All">All</button>
+          <button class="pill-btn chem" data-branch="Physical">Physical</button>
+          <button class="pill-btn chem" data-branch="Organic">Organic</button>
+          <button class="pill-btn chem" data-branch="Inorganic">Inorganic</button>
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+          <select class="select" id="classFilter">
+            <option value="All">All Classes (11 &amp; 12)</option>
+            <option value="11">Class 11 Only</option>
+            <option value="12">Class 12 Only</option>
+          </select>
+
+          <select class="select" id="statusFilter">
+            <option value="All">All Statuses</option>
+            <option value="Not Started">Not Started (0/8)</option>
+            <option value="In Progress">In Progress (1-7/8)</option>
+            <option value="Completed">Completed (8/8)</option>
+          </select>
+
+          <input type="search" class="input" id="chapterSearch" placeholder="Search chapter name..." style="min-width:210px;" />
+        </div>
+      </div>
+
+      <!-- Chapter Table -->
+      <div class="tracker-table-wrap">
+        <table class="tracker-table">
+          <thead>
+            <tr>
+              <th>Chapter &amp; Classification</th>
+              <th>Class Ex</th>
+              <th>Module</th>
+              <th>PYQ</th>
+              <th>Short Notes</th>
+              <th>Rev 01</th>
+              <th>Rev 02</th>
+              <th>Test</th>
+              <th class="ncert-col-head">NCERT ★</th>
+              <th>Mastery</th>
+            </tr>
+          </thead>
+          <tbody id="trackerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'jee2028_command_center_v1';
+
+      const TARGET_DATES = {
+        main: {
+          iso: '2028-01-22T09:00:00+05:30',
+          label: '22 January 2028 (09:00 AM IST)',
+          headline: 'Every Second Unstudied Is Rank Given Away.'
+        },
+        adv: {
+          iso: '2028-05-21T09:00:00+05:30',
+          label: '21 May 2028 (09:00 AM IST)',
+          headline: 'IIT Seat Or Excuses. You Decide Right Now.'
+        }
+      };
+
+      const CHECKBOX_LABELS = [
+        'Class Example', 'Module', 'PYQ', 'Short Notes',
+        'Revision 01', 'Revision 02', 'Test', 'NCERT'
+      ];
+
+      // Complete 86-Chapter JEE Main + Advanced Syllabus
+      const CHAPTERS = [
+        // PHYSICS - CLASS 11 (14)
+        { id: 'phy-1', subject: 'Physics', cls: '11', branch: null, name: 'Units, Dimensions & Error Analysis' },
+        { id: 'phy-2', subject: 'Physics', cls: '11', branch: null, name: 'Kinematics (1D & 2D Projectile Motion)' },
+        { id: 'phy-3', subject: 'Physics', cls: '11', branch: null, name: 'Laws of Motion & Friction' },
+        { id: 'phy-4', subject: 'Physics', cls: '11', branch: null, name: 'Work, Energy & Power' },
+        { id: 'phy-5', subject: 'Physics', cls: '11', branch: null, name: 'Centre of Mass, Momentum & Collisions' },
+        { id: 'phy-6', subject: 'Physics', cls: '11', branch: null, name: 'Rotational Motion (Rigid Body Dynamics)' },
+        { id: 'phy-7', subject: 'Physics', cls: '11', branch: null, name: 'Gravitation' },
+        { id: 'phy-8', subject: 'Physics', cls: '11', branch: null, name: 'Mechanical Properties of Solids (Elasticity)' },
+        { id: 'phy-9', subject: 'Physics', cls: '11', branch: null, name: 'Fluid Mechanics, Surface Tension & Viscosity' },
+        { id: 'phy-10', subject: 'Physics', cls: '11', branch: null, name: 'Thermal Properties, Calorimetry & Heat Transfer' },
+        { id: 'phy-11', subject: 'Physics', cls: '11', branch: null, name: 'Kinetic Theory of Gases (KTG)' },
+        { id: 'phy-12', subject: 'Physics', cls: '11', branch: null, name: 'Thermodynamics' },
+        { id: 'phy-13', subject: 'Physics', cls: '11', branch: null, name: 'Simple Harmonic Motion (SHM)' },
+        { id: 'phy-14', subject: 'Physics', cls: '11', branch: null, name: 'Mechanical Waves & Sound' },
+        // PHYSICS - CLASS 12 (14)
+        { id: 'phy-15', subject: 'Physics', cls: '12', branch: null, name: 'Electrostatics & Gauss\'s Law' },
+        { id: 'phy-16', subject: 'Physics', cls: '12', branch: null, name: 'Capacitance & Dielectrics' },
+        { id: 'phy-17', subject: 'Physics', cls: '12', branch: null, name: 'Current Electricity & DC Circuits' },
+        { id: 'phy-18', subject: 'Physics', cls: '12', branch: null, name: 'Moving Charges & Magnetism' },
+        { id: 'phy-19', subject: 'Physics', cls: '12', branch: null, name: 'Magnetism & Matter' },
+        { id: 'phy-20', subject: 'Physics', cls: '12', branch: null, name: 'Electromagnetic Induction (EMI)' },
+        { id: 'phy-21', subject: 'Physics', cls: '12', branch: null, name: 'Alternating Current (AC)' },
+        { id: 'phy-22', subject: 'Physics', cls: '12', branch: null, name: 'Electromagnetic Waves (EMW)' },
+        { id: 'phy-23', subject: 'Physics', cls: '12', branch: null, name: 'Ray Optics & Optical Instruments' },
+        { id: 'phy-24', subject: 'Physics', cls: '12', branch: null, name: 'Wave Optics' },
+        { id: 'phy-25', subject: 'Physics', cls: '12', branch: null, name: 'Dual Nature of Radiation & Matter' },
+        { id: 'phy-26', subject: 'Physics', cls: '12', branch: null, name: 'Atoms & Nuclei (Modern Physics)' },
+        { id: 'phy-27', subject: 'Physics', cls: '12', branch: null, name: 'Semiconductor Electronics & Logic Gates' },
+        { id: 'phy-28', subject: 'Physics', cls: '12', branch: null, name: 'Experimental Physics (Vernier, Screw Gauge & Graphs)' },
+
+        // CHEMISTRY - CLASS 11 (14)
+        { id: 'chem-1', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Some Basic Concepts of Chemistry (Mole Concept)' },
+        { id: 'chem-2', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Structure of Atom' },
+        { id: 'chem-3', subject: 'Chemistry', cls: '11', branch: 'Inorganic', name: 'Classification of Elements & Periodicity' },
+        { id: 'chem-4', subject: 'Chemistry', cls: '11', branch: 'Inorganic', name: 'Chemical Bonding & Molecular Structure' },
+        { id: 'chem-5', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'States of Matter & Gaseous State (Adv)' },
+        { id: 'chem-6', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Chemical Thermodynamics & Thermochemistry' },
+        { id: 'chem-7', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Chemical Equilibrium' },
+        { id: 'chem-8', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Ionic Equilibrium' },
+        { id: 'chem-9', subject: 'Chemistry', cls: '11', branch: 'Physical', name: 'Redox Reactions' },
+        { id: 'chem-10', subject: 'Chemistry', cls: '11', branch: 'Inorganic', name: 'Hydrogen & s-Block Elements (Adv)' },
+        { id: 'chem-11', subject: 'Chemistry', cls: '11', branch: 'Inorganic', name: 'p-Block Elements (Group 13 & 14)' },
+        { id: 'chem-12', subject: 'Chemistry', cls: '11', branch: 'Organic', name: 'GOC: Basic Principles, IUPAC & Isomerism' },
+        { id: 'chem-13', subject: 'Chemistry', cls: '11', branch: 'Organic', name: 'Hydrocarbons (Alkanes, Alkenes, Alkynes, Aromatic)' },
+        { id: 'chem-14', subject: 'Chemistry', cls: '11', branch: 'Inorganic', name: 'Environmental Chemistry (Adv/Ref)' },
+        // CHEMISTRY - CLASS 12 (16)
+        { id: 'chem-15', subject: 'Chemistry', cls: '12', branch: 'Physical', name: 'Solutions & Colligative Properties' },
+        { id: 'chem-16', subject: 'Chemistry', cls: '12', branch: 'Physical', name: 'Electrochemistry' },
+        { id: 'chem-17', subject: 'Chemistry', cls: '12', branch: 'Physical', name: 'Chemical Kinetics & Nuclear Chemistry' },
+        { id: 'chem-18', subject: 'Chemistry', cls: '12', branch: 'Physical', name: 'Solid State & Surface Chemistry (Adv)' },
+        { id: 'chem-19', subject: 'Chemistry', cls: '12', branch: 'Inorganic', name: 'General Principles & Metallurgy (Adv)' },
+        { id: 'chem-20', subject: 'Chemistry', cls: '12', branch: 'Inorganic', name: 'p-Block Elements (Group 15, 16, 17, 18)' },
+        { id: 'chem-21', subject: 'Chemistry', cls: '12', branch: 'Inorganic', name: 'd and f-Block Elements' },
+        { id: 'chem-22', subject: 'Chemistry', cls: '12', branch: 'Inorganic', name: 'Coordination Compounds' },
+        { id: 'chem-23', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Haloalkanes & Haloarenes' },
+        { id: 'chem-24', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Alcohols, Phenols & Ethers' },
+        { id: 'chem-25', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Aldehydes, Ketones & Carboxylic Acids' },
+        { id: 'chem-26', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Amines & Diazonium Salts' },
+        { id: 'chem-27', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Biomolecules' },
+        { id: 'chem-28', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Polymers (Adv/Ref)' },
+        { id: 'chem-29', subject: 'Chemistry', cls: '12', branch: 'Organic', name: 'Chemistry in Everyday Life (Adv/Ref)' },
+        { id: 'chem-30', subject: 'Chemistry', cls: '12', branch: 'Inorganic', name: 'Practical Chemistry & Qualitative Salt Analysis' },
+
+        // MATHEMATICS - CLASS 11 (15)
+        { id: 'math-1', subject: 'Mathematics', cls: '11', branch: null, name: 'Sets, Relations & Basic Functions' },
+        { id: 'math-2', subject: 'Mathematics', cls: '11', branch: null, name: 'Logarithms, Modulus & Inequalities' },
+        { id: 'math-3', subject: 'Mathematics', cls: '11', branch: null, name: 'Quadratic Equations & Theory of Equations' },
+        { id: 'math-4', subject: 'Mathematics', cls: '11', branch: null, name: 'Sequence & Series (AP, GP, HP, AGP)' },
+        { id: 'math-5', subject: 'Mathematics', cls: '11', branch: null, name: 'Trigonometric Ratios, Identities & Equations' },
+        { id: 'math-6', subject: 'Mathematics', cls: '11', branch: null, name: 'Complex Numbers' },
+        { id: 'math-7', subject: 'Mathematics', cls: '11', branch: null, name: 'Permutations & Combinations' },
+        { id: 'math-8', subject: 'Mathematics', cls: '11', branch: null, name: 'Binomial Theorem' },
+        { id: 'math-9', subject: 'Mathematics', cls: '11', branch: null, name: 'Straight Lines & Pair of Straight Lines' },
+        { id: 'math-10', subject: 'Mathematics', cls: '11', branch: null, name: 'Circles' },
+        { id: 'math-11', subject: 'Mathematics', cls: '11', branch: null, name: 'Parabola' },
+        { id: 'math-12', subject: 'Mathematics', cls: '11', branch: null, name: 'Ellipse & Hyperbola' },
+        { id: 'math-13', subject: 'Mathematics', cls: '11', branch: null, name: 'Limits (Introductory Calculus)' },
+        { id: 'math-14', subject: 'Mathematics', cls: '11', branch: null, name: 'Statistics & Mathematical Reasoning' },
+        { id: 'math-15', subject: 'Mathematics', cls: '11', branch: null, name: 'Solution of Triangles (Adv)' },
+        // MATHEMATICS - CLASS 12 (13)
+        { id: 'math-16', subject: 'Mathematics', cls: '12', branch: null, name: 'Relations & Functions (Class 12)' },
+        { id: 'math-17', subject: 'Mathematics', cls: '12', branch: null, name: 'Inverse Trigonometric Functions (ITF)' },
+        { id: 'math-18', subject: 'Mathematics', cls: '12', branch: null, name: 'Matrices' },
+        { id: 'math-19', subject: 'Mathematics', cls: '12', branch: null, name: 'Determinants' },
+        { id: 'math-20', subject: 'Mathematics', cls: '12', branch: null, name: 'Continuity & Differentiability' },
+        { id: 'math-21', subject: 'Mathematics', cls: '12', branch: null, name: 'Applications of Derivatives (AOD)' },
+        { id: 'math-22', subject: 'Mathematics', cls: '12', branch: null, name: 'Indefinite Integration' },
+        { id: 'math-23', subject: 'Mathematics', cls: '12', branch: null, name: 'Definite Integration & Properties' },
+        { id: 'math-24', subject: 'Mathematics', cls: '12', branch: null, name: 'Area Under Curves' },
+        { id: 'math-25', subject: 'Mathematics', cls: '12', branch: null, name: 'Differential Equations' },
+        { id: 'math-26', subject: 'Mathematics', cls: '12', branch: null, name: 'Vector Algebra' },
+        { id: 'math-27', subject: 'Mathematics', cls: '12', branch: null, name: 'Three-Dimensional Geometry (3D)' },
+        { id: 'math-28', subject: 'Mathematics', cls: '12', branch: null, name: 'Probability & Bayes\' Theorem' }
+      ];
+
+      // Utility: Local YYYY-MM-DD key
+      function toDateKey(date) {
+        const y = date.getFullYear();
+        const m = String(date.getMonth() + 1).padStart(2, '0');
+        const d = String(date.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function getTodayKey() {
+        return toDateKey(new Date());
+      }
+
+      function formatReadableDate(dateKey) {
+        const [y, m, d] = dateKey.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.toLocaleDateString('en-IN', {
+          weekday: 'long', day: 'numeric', month: 'short', year: 'numeric'
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function uid() {
+        return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+      }
+
+      // Load or Seed State
+      function loadState() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              return {
+                countdownTarget: parsed.countdownTarget || 'main',
+                dailyStudyGoal: Number(parsed.dailyStudyGoal) || 10,
+                tasksByDate: parsed.tasksByDate || {},
+                reminders: Array.isArray(parsed.reminders) ? parsed.reminders : [],
+                syllabusProgress: parsed.syllabusProgress || {}
+              };
+            }
+          } catch (e) {
+            console.error('Corrupted state, resetting defaults.', e);
+          }
+        }
+
+        // First-visit starter data so Today's Tasks & Reminders immediately demonstrate utility
+        const todayKey = getTodayKey();
+        return {
+          countdownTarget: 'main',
+          dailyStudyGoal: 10,
+          tasksByDate: {
+            [todayKey]: [
+              { id: uid(), text: 'Rotational Motion: Solve 35 JEE Main + Adv PYQs', subject: 'Physics', duration: 2, done: false },
+              { id: uid(), text: 'Chemical Bonding: Line-by-line NCERT Reading + Tables', subject: 'Chemistry', duration: 1.5, done: false },
+              { id: uid(), text: 'Quadratic Equations: Module Exercise-2 & Mistakes Log', subject: 'Mathematics', duration: 2, done: false }
+            ]
+          },
+          reminders: [
+            { id: uid(), text: 'Complete Chemical Bonding NCERT exceptions before Sunday test', priority: 'Urgent', done: false },
+            { id: uid(), text: 'Analyze last mock test careless errors (-1s) in Error Notebook', priority: 'High', done: false },
+            { id: uid(), text: 'Keep phone in another room during 3-hour study blocks', priority: 'Normal', done: false }
+          ],
+          syllabusProgress: {}
+        };
+      }
+
+      let state = loadState();
+
+      function saveState() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      }
+
+      // Calendar view state
+      const nowInit = new Date();
+      let calYear = nowInit.getFullYear();
+      let calMonth = nowInit.getMonth();
+      let selectedDateKey = getTodayKey();
+
+      // Syllabus Filter state
+      let filterSubject = 'All';
+      let filterBranch = 'All';
+      let filterClass = 'All';
+      let filterStatus = 'All';
+      let filterSearch = '';
+
+      // ==========================================
+      // 1. LIVE COUNTDOWN TIMER
+      // ==========================================
+      const toggleMainBtn = document.getElementById('toggleMain');
+      const toggleAdvBtn = document.getElementById('toggleAdv');
+      const dailyGoalSelect = document.getElementById('dailyGoalSelect');
+
+      dailyGoalSelect.value = String(state.dailyStudyGoal);
+
+      function updateCountdownModeUI() {
+        const isMain = state.countdownTarget === 'main';
+        toggleMainBtn.classList.toggle('active', isMain);
+        toggleAdvBtn.classList.toggle('active', !isMain);
+        const cfg = TARGET_DATES[state.countdownTarget];
+        document.getElementById('targetDateLabel').textContent = cfg.label;
+        document.getElementById('countdownHeadline').textContent = cfg.headline;
+      }
+
+      function tickCountdown() {
+        const targetMs = new Date(TARGET_DATES[state.countdownTarget].iso).getTime();
+        const diff = Math.max(0, targetMs - Date.now());
+
+        const totalSec = Math.floor(diff / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        document.getElementById('cdDays').textContent = String(days);
+        document.getElementById('cdHours').textContent = String(hours).padStart(2, '0');
+        document.getElementById('cdMinutes').textContent = String(minutes).padStart(2, '0');
+        document.getElementById('cdSeconds').textContent = String(seconds).padStart(2, '0');
+
+        const weeksLeft = (diff / (1000 * 60 * 60 * 24 * 7)).toFixed(1);
+        const exactDays = diff / (1000 * 60 * 60 * 24);
+        const studyHoursLeft = Math.floor(exactDays * state.dailyStudyGoal);
+
+        document.getElementById('cdWeeks').textContent = `${weeksLeft} wks`;
+        document.getElementById('cdStudyHours').textContent = `${studyHoursLeft.toLocaleString('en-IN')} hrs`;
+      }
+
+      toggleMainBtn.addEventListener('click', () => {
+        state.countdownTarget = 'main';
+        saveState();
+        updateCountdownModeUI();
+        tickCountdown();
+      });
+
+      toggleAdvBtn.addEventListener('click', () => {
+        state.countdownTarget = 'adv';
+        saveState();
+        updateCountdownModeUI();
+        tickCountdown();
+      });
+
+      dailyGoalSelect.addEventListener('change', (e) => {
+        state.dailyStudyGoal = Number(e.target.value) || 10;
+        saveState();
+        tickCountdown();
+      });
+
+      updateCountdownModeUI();
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // ==========================================
+      // 2. TODAY'S TASKS & REMINDER BOX
+      // ==========================================
+      function renderTodayTasks() {
+        const todayKey = getTodayKey();
+        const tasks = state.tasksByDate[todayKey] || [];
+
+        document.getElementById('todayDateBadge').textContent = formatReadableDate(todayKey);
+
+        const doneCount = tasks.filter(t => t.done).length;
+        const totalHours = tasks.reduce((sum, t) => sum + Number(t.duration || 0), 0);
+        const pct = tasks.length ? Math.round((doneCount / tasks.length) * 100) : 0;
+
+        document.getElementById('todayCountLabel').textContent = `${doneCount} / ${tasks.length} Done`;
+        document.getElementById('todayHoursLabel').textContent = `${totalHours.toFixed(1)}h planned`;
+        document.getElementById('todayProgressFill').style.width = `${pct}%`;
+
+        const listEl = document.getElementById('todayTaskList');
+        if (!tasks.length) {
+          listEl.innerHTML = `<div class="empty-state">No written tasks for today (${escapeHtml(todayKey)}) yet. Add your non-negotiable targets above right now.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = tasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <div class="task-left">
+              <input type="checkbox" class="task-check" data-action="toggle-task" data-date="${todayKey}" data-id="${t.id}" ${t.done ? 'checked' : ''} />
+              <div>
+                <div class="task-text">${escapeHtml(t.text)}</div>
+                <div class="task-tags">
+                  <span class="badge subj-${t.subject}">${t.subject === 'Mock' ? 'Mock / Rev' : t.subject}</span>
+                  <span class="duration-pill">${t.duration} hr${Number(t.duration) === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+            </div>
+            <button class="icon-del" title="Delete task" data-action="delete-task" data-date="${todayKey}" data-id="${t.id}">&times;</button>
+          </div>
+        `).join('');
+      }
+
+      function renderReminders() {
+        const prioOrder = { Urgent: 0, High: 1, Normal: 2 };
+        const sorted = [...state.reminders].sort((a, b) => {
+          if (a.done !== b.done) return a.done ? 1 : -1;
+          return prioOrder[a.priority] - prioOrder[b.priority];
+        });
+
+        const activeCount = state.reminders.filter(r => !r.done).length;
+        document.getElementById('reminderPendingBadge').textContent = `${activeCount} Active`;
+
+        const listEl = document.getElementById('reminderList');
+        if (!sorted.length) {
+          listEl.innerHTML = `<div class="empty-state">Reminder box is clear. Pin backlog chapters, formula sheets, or test alerts above.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = sorted.map(r => `
+          <div class="task-item ${r.done ? 'done' : ''}">
+            <div class="task-left">
+              <input type="checkbox" class="task-check" data-action="toggle-rem" data-id="${r.id}" ${r.done ? 'checked' : ''} />
+              <div>
+                <div class="task-text">${escapeHtml(r.text)}</div>
+                <div class="task-tags">
+                  <span class="badge prio-${r.priority}">${r.priority}</span>
+                </div>
+              </div>
+            </div>
+            <button class="icon-del" title="Delete reminder" data-action="delete-rem" data-id="${r.id}">&times;</button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('todayTaskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('todayTaskInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const subject = document.getElementById('todayTaskSubject').value;
+        const duration = Number(document.getElementById('todayTaskDuration').value);
+        const todayKey = getTodayKey();
+
+        if (!state.tasksByDate[todayKey]) state.tasksByDate[todayKey] = [];
+        state.tasksByDate[todayKey].push({ id: uid(), text, subject, duration, done: false });
+        saveState();
+
+        input.value = '';
+        renderTodayTasks();
+        renderCalendar();
+        if (selectedDateKey === todayKey) renderSelectedDayTasks();
+      });
+
+      document.getElementById('reminderForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('reminderInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const priority = document.getElementById('reminderPriority').value;
+
+        state.reminders.push({ id: uid(), text, priority, done: false });
+        saveState();
+        input.value = '';
+        renderReminders();
+      });
+
+      // Delegated events for Today Tasks & Reminders & Calendar Day Tasks
+      document.addEventListener('click', (e) => {
+        const el = e.target.closest('[data-action]');
+        if (!el) return;
+        const action = el.dataset.action;
+
+        if (action === 'toggle-task') {
+          const { date, id } = el.dataset;
+          const arr = state.tasksByDate[date] || [];
+          const item = arr.find(t => t.id === id);
+          if (item) {
+            item.done = el.checked;
+            saveState();
+            renderTodayTasks();
+            renderCalendar();
+            if (selectedDateKey === date) renderSelectedDayTasks();
+          }
+        } else if (action === 'delete-task') {
+          const { date, id } = el.dataset;
+          state.tasksByDate[date] = (state.tasksByDate[date] || []).filter(t => t.id !== id);
+          if (!state.tasksByDate[date].length) delete state.tasksByDate[date];
+          saveState();
+          renderTodayTasks();
+          renderCalendar();
+          if (selectedDateKey === date) renderSelectedDayTasks();
+        } else if (action === 'toggle-rem') {
+          const item = state.reminders.find(r => r.id === el.dataset.id);
+          if (item) {
+            item.done = el.checked;
+            saveState();
+            renderReminders();
+          }
+        } else if (action === 'delete-rem') {
+          state.reminders = state.reminders.filter(r => r.id !== el.dataset.id);
+          saveState();
+          renderReminders();
+        }
+      });
+
+      // ==========================================
+      // 3. INTERACTIVE DAILY STUDY CALENDAR
+      // ==========================================
+      function renderCalendar() {
+        const monthDate = new Date(calYear, calMonth, 1);
+        document.getElementById('calMonthTitle').textContent = monthDate.toLocaleDateString('en-IN', {
+          month: 'long', year: 'numeric'
+        });
+
+        const grid = document.getElementById('calGrid');
+        const firstDayJs = monthDate.getDay(); // 0=Sun..6=Sat
+        const leadingBlanks = (firstDayJs + 6) % 7; // Convert to Mon=0..Sun=6
+        const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+        const todayKey = getTodayKey();
+
+        let html = '';
+        for (let i = 0; i < leadingBlanks; i++) {
+          html += `<div class="cal-cell empty"></div>`;
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const key = `${calYear}-${String(calMonth + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+          const tasks = state.tasksByDate[key] || [];
+          const doneCount = tasks.filter(t => t.done).length;
+          const isToday = key === todayKey;
+          const isSelected = key === selectedDateKey;
+
+          const dotsHtml = tasks.slice(0, 6).map(t =>
+            `<span class="cal-dot ${t.subject} ${t.done ? 'done' : ''}" title="${escapeHtml(t.text)}"></span>`
+          ).join('');
+
+          html += `
+            <button type="button" class="cal-cell ${isToday ? 'today' : ''} ${isSelected ? 'selected' : ''}" data-cal-date="${key}">
+              <div class="cal-day-num">
+                <span>${day}</span>
+                ${isToday ? '<span class="today-tag">Today</span>' : ''}
+              </div>
+              <div>
+                ${dotsHtml ? `<div class="cal-dots">${dotsHtml}</div>` : ''}
+                ${tasks.length ? `<div class="cal-count">${doneCount}/${tasks.length} tasks</div>` : ''}
+              </div>
+            </button>
+          `;
+        }
+
+        grid.innerHTML = html;
+      }
+
+      function renderSelectedDayTasks() {
+        const tasks = state.tasksByDate[selectedDateKey] || [];
+        const totalHours = tasks.reduce((sum, t) => sum + Number(t.duration || 0), 0);
+        const doneCount = tasks.filter(t => t.done).length;
+
+        document.getElementById('selectedDateHeading').textContent = formatReadableDate(selectedDateKey);
+        document.getElementById('selectedDateMeta').textContent =
+          `${doneCount}/${tasks.length} completed • ${totalHours.toFixed(1)} hrs targeted`;
+
+        const listEl = document.getElementById('calDayTaskList');
+        if (!tasks.length) {
+          listEl.innerHTML = `<div class="empty-state">No study tasks scheduled for this date. Write your subject plan above.</div>`;
+          return;
+        }
+
+        listEl.innerHTML = tasks.map(t => `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <div class="task-left">
+              <input type="checkbox" class="task-check" data-action="toggle-task" data-date="${selectedDateKey}" data-id="${t.id}" ${t.done ? 'checked' : ''} />
+              <div>
+                <div class="task-text">${escapeHtml(t.text)}</div>
+                <div class="task-tags">
+                  <span class="badge subj-${t.subject}">${t.subject === 'Mock' ? 'Mock / Rev' : t.subject}</span>
+                  <span class="duration-pill">${t.duration} hr${Number(t.duration) === 1 ? '' : 's'}</span>
+                </div>
+              </div>
+            </div>
+            <button class="icon-del" title="Delete task" data-action="delete-task" data-date="${selectedDateKey}" data-id="${t.id}">&times;</button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('calGrid').addEventListener('click', (e) => {
+        const cell = e.target.closest('[data-cal-date]');
+        if (!cell) return;
+        selectedDateKey = cell.dataset.calDate;
+        renderCalendar();
+        renderSelectedDayTasks();
+      });
+
+      document.getElementById('calPrevBtn').addEventListener('click', () => {
+        calMonth--;
+        if (calMonth < 0) { calMonth = 11; calYear--; }
+        renderCalendar();
+      });
+
+      document.getElementById('calNextBtn').addEventListener('click', () => {
+        calMonth++;
+        if (calMonth > 11) { calMonth = 0; calYear++; }
+        renderCalendar();
+      });
+
+      document.getElementById('btnJumpToday').addEventListener('click', () => {
+        const now = new Date();
+        calYear = now.getFullYear();
+        calMonth = now.getMonth();
+        selectedDateKey = getTodayKey();
+        renderCalendar();
+        renderSelectedDayTasks();
+      });
+
+      document.getElementById('calTaskForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('calTaskInput');
+        const text = input.value.trim();
+        if (!text) return;
+        const subject = document.getElementById('calTaskSubject').value;
+        const duration = Number(document.getElementById('calTaskDuration').value);
+
+        if (!state.tasksByDate[selectedDateKey]) state.tasksByDate[selectedDateKey] = [];
+        state.tasksByDate[selectedDateKey].push({ id: uid(), text, subject, duration, done: false });
+        saveState();
+
+        input.value = '';
+        renderCalendar();
+        renderSelectedDayTasks();
+        if (selectedDateKey === getTodayKey()) renderTodayTasks();
+      });
+
+      // ==========================================
+      // 4. RANK-LEAKAGE REALITY SIMULATOR
+      // ==========================================
+      const simWasteRange = document.getElementById('simWasteRange');
+      const simMistakeRange = document.getElementById('simMistakeRange');
+
+      function updateSimulator() {
+        const wastePerDay = Number(simWasteRange.value);
+        const mistakes = Number(simMistakeRange.value);
+
+        const targetMs = new Date(TARGET_DATES.main.iso).getTime();
+        const daysLeft = Math.max(1, Math.floor((targetMs - Date.now()) / 86400000));
+        const totalLostHours = Math.round(wastePerDay * daysLeft);
+        const chaptersMissed = Math.round(totalLostHours / 24);
+        const marksSwing = mistakes * 5; // +4 lost + -1 negative
+        const minRankDrop = mistakes * 2000;
+        const maxRankDrop = mistakes * 4500;
+
+        document.getElementById('simWasteLabel').textContent = `${wastePerDay.toFixed(1)} hrs/day`;
+        document.getElementById('simMistakeLabel').textContent = `${mistakes} question${mistakes === 1 ? '' : 's'}`;
+        document.getElementById('simHoursLost').textContent = `${totalLostHours.toLocaleString('en-IN')} hrs`;
+        document.getElementById('simChaptersLost').textContent = `≈ ${chaptersMissed} chapters of practice lost`;
+        document.getElementById('simMarksLost').textContent = `-${marksSwing} marks`;
+        document.getElementById('simRankDrop').textContent =
+          mistakes === 0 ? 'Zero negative leakage!' : `≈ ${minRankDrop.toLocaleString('en-IN')} – ${maxRankDrop.toLocaleString('en-IN')}+ Rank Drop`;
+      }
+
+      simWasteRange.addEventListener('input', updateSimulator);
+      simMistakeRange.addEventListener('input', updateSimulator);
+      updateSimulator();
+
+      // ==========================================
+      // 5. COMPLETE JEE CHAPTER TRACKER
+      // ==========================================
+      function getChapterArr(chapId) {
+        const saved = state.syllabusProgress[chapId];
+        if (Array.isArray(saved) && saved.length === 8) return saved;
+        return [false, false, false, false, false, false, false, false];
+      }
+
+      function renderSubjectSummaries() {
+        const groups = [
+          { key: 'All', label: 'Overall JEE Syllabus', color: '#C81E2A', chapters: CHAPTERS },
+          { key: 'Physics', label: 'Physics (Class 11 & 12)', color: '#1D4ED8', chapters: CHAPTERS.filter(c => c.subject === 'Physics') },
+          { key: 'Chemistry', label: 'Chemistry (Phy/Org/Inorg)', color: '#0D9488', chapters: CHAPTERS.filter(c => c.subject === 'Chemistry') },
+          { key: 'Mathematics', label: 'Mathematics (Class 11 & 12)', color: '#B45309', chapters: CHAPTERS.filter(c => c.subject === 'Mathematics') }
+        ];
+
+        const container = document.getElementById('subjectSummaryGrid');
+        container.innerHTML = groups.map(g => {
+          const totalBoxes = g.chapters.length * 8;
+          let checkedBoxes = 0;
+          let masteredChapters = 0;
+          g.chapters.forEach(ch => {
+            const arr = getChapterArr(ch.id);
+            const cnt = arr.filter(Boolean).length;
+            checkedBoxes += cnt;
+            if (cnt === 8) masteredChapters++;
+          });
+          const pct = totalBoxes ? Math.round((checkedBoxes / totalBoxes) * 100) : 0;
+
+          return `
+            <div class="subj-stat-card">
+              <div class="subj-stat-top">
+                <span class="subj-stat-name" style="color:${g.color};">${g.label}</span>
+                <span class="subj-stat-pct" style="color:${g.color};">${pct}%</span>
+              </div>
+              <div class="prog-track">
+                <div class="prog-fill" style="width:${pct}%; background:${g.color};"></div>
+              </div>
+              <div class="subj-stat-sub">
+                <strong>${masteredChapters}/${g.chapters.length}</strong> chapters 8/8 mastered • ${checkedBoxes}/${totalBoxes} checks
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        // Update Chemistry NCERT stat pill
+        const chemChapters = CHAPTERS.filter(c => c.subject === 'Chemistry');
+        const chemNcertDone = chemChapters.filter(ch => getChapterArr(ch.id)[7] === true).length;
+        document.getElementById('chemNcertCount').textContent = `${chemNcertDone} / ${chemChapters.length}`;
+      }
+
+      function renderSyllabusTable() {
+        const branchGroup = document.getElementById('chemBranchGroup');
+        branchGroup.style.display = (filterSubject === 'Chemistry' || filterSubject === 'All') ? 'flex' : 'none';
+
+        const callout = document.getElementById('ncertCallout');
+        callout.style.display = (filterSubject === 'Chemistry' || filterSubject === 'All') ? 'flex' : 'none';
+
+        const q = filterSearch.trim().toLowerCase();
+
+        const filtered = CHAPTERS.filter(ch => {
+          if (filterSubject !== 'All' && ch.subject !== filterSubject) return false;
+          if (filterClass !== 'All' && ch.cls !== filterClass) return false;
+          if ((filterSubject === 'Chemistry' || filterSubject === 'All') && filterBranch !== 'All') {
+            if (ch.subject === 'Chemistry' && ch.branch !== filterBranch) return false;
+            if (ch.subject !== 'Chemistry') return false;
+          }
+          if (q && !ch.name.toLowerCase().includes(q)) return false;
+
+          const doneCount = getChapterArr(ch.id).filter(Boolean).length;
+          if (filterStatus === 'Not Started' && doneCount !== 0) return false;
+          if (filterStatus === 'In Progress' && (doneCount === 0 || doneCount === 8)) return false;
+          if (filterStatus === 'Completed' && doneCount !== 8) return false;
+          return true;
+        });
+
+        const tbody = document.getElementById('trackerTableBody');
+        if (!filtered.length) {
+          tbody.innerHTML = `<tr><td colspan="10" style="padding:36px; text-align:center; color:var(--ink-muted);">No chapters match your active filters.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered.map(ch => {
+          const arr = getChapterArr(ch.id);
+          const doneCount = arr.filter(Boolean).length;
+          const pct = Math.round((doneCount / 8) * 100);
+          const isChem = ch.subject === 'Chemistry';
+          const subjColor = ch.subject === 'Physics' ? 'var(--phy)' : isChem ? 'var(--chem)' : 'var(--math)';
+
+          const checkboxesHtml = arr.map((checked, idx) => {
+            const isNcert = idx === 7;
+            const cellClass = (isChem && isNcert) ? 'chem-ncert-cell' : '';
+            return `
+              <td class="${cellClass}">
+                <label class="cb-wrap" title="${escapeHtml(ch.name)} — ${CHECKBOX_LABELS[idx]}">
+                  <input type="checkbox" class="syl-cb" data-chap="${ch.id}" data-idx="${idx}" ${checked ? 'checked' : ''} />
+                </label>
+                ${(isChem && isNcert) ? '<span class="ncert-star">Priority</span>' : ''}
+              </td>
+            `;
+          }).join('');
+
+          return `
+            <tr class="${doneCount === 8 ? 'row-mastered' : ''}">
+              <td>
+                <div class="chap-name">${escapeHtml(ch.name)}</div>
+                <div class="chap-meta">
+                  <span class="badge subj-${ch.subject}">${ch.subject}</span>
+                  <span class="chap-tag">Class ${ch.cls}</span>
+                  ${ch.branch ? `<span class="chap-tag" style="color:var(--chem); border-color:var(--chem-border); background:var(--chem-soft);">${ch.branch}</span>` : ''}
+                </div>
+              </td>
+              ${checkboxesHtml}
+              <td class="chap-prog-cell">
+                <div class="chap-prog-val" style="color:${doneCount === 8 ? 'var(--emerald)' : subjColor};">${doneCount}/8 (${pct}%)</div>
+                <div class="prog-track" style="height:6px;">
+                  <div class="prog-fill" style="width:${pct}%; background:${doneCount === 8 ? 'var(--emerald)' : subjColor};"></div>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      document.getElementById('trackerTableBody').addEventListener('change', (e) => {
+        const cb = e.target.closest('.syl-cb');
+        if (!cb) return;
+        const chapId = cb.dataset.chap;
+        const idx = Number(cb.dataset.idx);
+        const arr = [...getChapterArr(chapId)];
+        arr[idx] = cb.checked;
+        state.syllabusProgress[chapId] = arr;
+        saveState();
+        renderSubjectSummaries();
+        renderSyllabusTable();
+      });
+
+      // Filter listeners
+      document.getElementById('subjectFilterGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-subj]');
+        if (!btn) return;
+        filterSubject = btn.dataset.subj;
+        if (filterSubject !== 'Chemistry' && filterSubject !== 'All') filterBranch = 'All';
+        document.querySelectorAll('#subjectFilterGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSyllabusTable();
+      });
+
+      document.getElementById('chemBranchGroup').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-branch]');
+        if (!btn) return;
+        filterBranch = btn.dataset.branch;
+        document.querySelectorAll('#chemBranchGroup .pill-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderSyllabusTable();
+      });
+
+      document.getElementById('classFilter').addEventListener('change', (e) => {
+        filterClass = e.target.value;
+        renderSyllabusTable();
+      });
+
+      document.getElementById('statusFilter').addEventListener('change', (e) => {
+        filterStatus = e.target.value;
+        renderSyllabusTable();
+      });
+
+      document.getElementById('chapterSearch').addEventListener('input', (e) => {
+        filterSearch = e.target.value;
+        renderSyllabusTable();
+      });
+
+      // ==========================================
+      // BACKUP EXPORT / IMPORT & ACTIVE NAV
+      // ==========================================
+      document.getElementById('btnExport').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `jee2028-backup-${getTodayKey()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById('inputImport').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!imported || typeof imported !== 'object') throw new Error('Invalid format');
+            state = {
+              countdownTarget: imported.countdownTarget || 'main',
+              dailyStudyGoal: Number(imported.dailyStudyGoal) || 10,
+              tasksByDate: imported.tasksByDate || {},
+              reminders: Array.isArray(imported.reminders) ? imported.reminders : [],
+              syllabusProgress: imported.syllabusProgress || {}
+            };
+            saveState();
+            dailyGoalSelect.value = String(state.dailyStudyGoal);
+            updateCountdownModeUI();
+            tickCountdown();
+            renderTodayTasks();
+            renderReminders();
+            renderCalendar();
+            renderSelectedDayTasks();
+            renderSubjectSummaries();
+            renderSyllabusTable();
+            alert('Backup restored successfully!');
+          } catch (err) {
+            alert('Invalid backup JSON file.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Highlight active nav link on scroll
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sectionIds = ['today-section', 'calendar-section', 'reality-section', 'tracker-section'];
+      window.addEventListener('scroll', () => {
+        const scrollY = window.scrollY + 130;
+        let current = sectionIds[0];
+        sectionIds.forEach(id => {
+          const el = document.getElementById(id);
+          if (el && el.offsetTop <= scrollY) current = id;
+        });
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${current}`);
+        });
+      }, { passive: true });
+
+      // Initial Render
+      renderTodayTasks();
+      renderReminders();
+      renderCalendar();
+      renderSelectedDayTasks();
+      renderSubjectSummaries();
+      renderSyllabusTable();
+    })();
+  </script>
+</body>
+</html>
